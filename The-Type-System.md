@@ -34,6 +34,7 @@ You can annotate a method as accepting or returning all the standard PHP types a
 ## Composite types 
 It's often the case that you need to compose several types together to accurately document a method's behavior. For example, a function may accept either a Foo or a Bar. This can be achieved with the | syntax.
 
+```php
     /**
      * @param Foo|Bar $obj
      * @return string an informative message
@@ -42,6 +43,7 @@ It's often the case that you need to compose several types together to accuratel
     {
         return get_class($obj) . "_" . $obj->foobar();
     }
+```
  
 Note: In PHP, null is its own distinct type. As a result, any parameter or return value that can be null must be declared explicitly using the | syntax, ie @return integer|null
 
