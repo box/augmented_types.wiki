@@ -32,7 +32,7 @@ To turn it on permanently on your local machine, add this section to your main c
 augmented_types.enforce_by_default = 1
 ```
 
-Or alternatively, you can turn it on by using the _ini_set_  function from your PHP script:
+Or alternatively, you can turn it on by using the ```ini_set```  function from your PHP script:
 ```php
 <?php
 ini_set("augmented_types.enforce_by_default",1);
