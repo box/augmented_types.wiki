@@ -142,10 +142,11 @@ Take these examples:
      * @return void
      */
     function register_shutdown_function($callback) {}
-
+```
 ## NULL vs void
 NULL and void are two separate concepts that PHP conflates into one. Here we will present some examples of both and how they apply to our PHPDoc.
 
+```php
     /**
      * @return null
      */
