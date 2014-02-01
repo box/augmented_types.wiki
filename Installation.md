@@ -24,6 +24,22 @@ Your system's `/path/to/php/modules/directory/` can be found by issuing `php -i 
 
 To ensure that Augmented Types is properly installed, you should see augmented\_types in the output of `php -v`
 
+### Enabling it
+
+To turn it on permanently on your local machine, add this section to your main config file:
+```ini
+[Augmented Types]
+augmented_types.enforce_by_default = 1
+```
+
+Or alternatively, you can turn it on by using the _ini_set_  function from your PHP script:
+```php
+<?php
+ini_set("augmented_types.enforce_by_default",1);
+```
+
+
+
 ### Making it work with Opcode Cachers
 
 Augmented Types should work with all major opcode cachers, so long as the Augmented Types module is loaded _before_ the opcode cacher module. This is because Augmented Types encodes all of a given function's type information in the compiled representation of the function, which is also cached by opcode cachers. If Augmented Types is loaded before your opcode cacher, functions' type information will also be cached by your opcode cacher. If it loaded after, all type enforcement information will be lost by your opcode cacher.
