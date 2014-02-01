@@ -1,29 +1,31 @@
 Augmented Types has the facilities for both whitelisting and blacklisting specific files and directories. Being in the whitelist means that a file (or all files in a directory) will be compiled and enforced by augmented types, and membership in the blacklist means the opposite. Note that, by default, if a file or directory is _not_ included in either list, that file (or all files in that directory) will _not_ be compiled. This behavior can be reversed by setting the ini directive `augmented_types.enforce_by_default=1`. The whitelisting and blacklisting functions are as follows:
+```php
+<?php
 
-    <?php
-    /**
-     * This function whitelists an array of directories and files. The paths
-     * contained in $paths can be either relative or absolute, as long as they
-     * point to valid directories or files. This function returns an integer
-     * indicating how many valid paths were added to the whitelist. For example,
-     * this would be a valid $paths array: ['.', getcwd()]
-     *
-     * @param string[] $paths - The array of paths to add to the whitelist
-     * @return int - the number of valid paths added to the whitelist
-     */
-    function augmented_types_whitelist(array $paths) {}
-    
-    /**
-     * This function blacklists an array of directories and files. The paths
-     * contained in $paths can be either relative or absolute, as long as they
-     * point to valid directories or files. This function returns an integer
-     * indicating how many valid paths were added to the blacklist. For example,
-     * this would be a valid $paths array: ['.', getcwd()]
-     *
-     * @param string[] $paths - The array of paths to add to the blacklist
-     * @return int - the number of valid paths added to the blacklist
-     */
-    function augmented_types_blacklist(array $paths) {}
+/**
+* This function whitelists an array of directories and files. The paths
+* contained in $paths can be either relative or absolute, as long as they
+* point to valid directories or files. This function returns an integer
+* indicating how many valid paths were added to the whitelist. For example,
+* this would be a valid $paths array: ['.', getcwd()]
+*
+* @param string[] $paths - The array of paths to add to the whitelist
+* @return int - the number of valid paths added to the whitelist
+*/
+function augmented_types_whitelist(array $paths) {}
+
+/**
+* This function blacklists an array of directories and files. The paths
+* contained in $paths can be either relative or absolute, as long as they
+* point to valid directories or files. This function returns an integer
+* indicating how many valid paths were added to the blacklist. For example,
+* this would be a valid $paths array: ['.', getcwd()]
+*
+* @param string[] $paths - The array of paths to add to the blacklist
+* @return int - the number of valid paths added to the blacklist
+*/
+function augmented_types_blacklist(array $paths) {}
+```
  
 As you can see, both functions return the number of valid paths added to their respective lists, so a good way to call either of these functions would be wrapped in an assertion that count($paths) === augmented_types_xxxxxlist($paths).
 
