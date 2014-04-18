@@ -17,4 +17,4 @@ By default, Augmented Types throws a fatal error when failing to compile a funct
 alias atlint='php -l -d augmented_types.enforce_by_default=1 -d augmented_types.compilation_error_level=E_WARNING'
 ```
 
-Note that it is strongly _not_ recommended to change the default error level when using Augmented Types normally, as an ignored compilation error will make it so that no PHPDoc will be enforced on the corresponding function.
+Note that it is _strongly_ recommended to keep the default error level when using Augmented Types normally, as an ignored compilation error will make it so that no PHPDoc will be enforced on the corresponding function.
