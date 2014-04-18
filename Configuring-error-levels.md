@@ -9,7 +9,7 @@ During the compilation phase, the following things are enforced:
 
 See the (type annotation requirements page)[wiki/Type-Annotation-Requirements] for a full listing of the compile-time PHPDoc requirements.
 
-## Changing the compilation error level
+### Changing the compilation error level
 
 By default, Augmented Types throws a fatal error when failing to compile a function's PHPDoc. We support changing the compile time error level via an ini directive `augmented_types.compilation_error_level`. The primary purpose of this is to enable users to quickly lint files for compilation errors. The following alias might come in handy for linting individual PHP files:
 
@@ -18,3 +18,13 @@ alias atlint='php -l -d augmented_types.enforce_by_default=1 -d augmented_types.
 ```
 
 Note that it is _strongly_ recommended to keep the default error level when using Augmented Types normally, as an ignored compilation error will make it so that no PHPDoc will be enforced on the corresponding function.
+
+## The execution phase
+
+The execution phase is simply when a PHP function is actually executed. At this point, Augmented Types enforces that all arguments and the return value match their corresponding PHPDoc types. By default, Augmented Types throws a fatal error on a type mismatch. We originally did this for two reasons:
+* Developers would be compelled to fix type errors instead of ignoring them.
+* To prevent behavior from being introduced that depended on the presence of Augmented Types. Since runtime type mismatches throw fatals (and not exceptions), we can be guaranteed that any codepath that does not fatal will behave exactly the same in an environment without Augmented Types (i.e. Box's production environment).
+
+### Changing the execution error level
+
+<Coming soon>
