@@ -7,7 +7,7 @@ During the compilation phase, the following things are enforced:
 * Every PHPDoc annotation has a return annotation (except for constructors)
 * Every function has a matching number of arguments and PHPDoc @param annotations (unless you are using a variadic parameter)
 
-See the (type annotation requirements page)[wiki/Type-Annotation-Requirements] for a full listing of the compile-time PHPDoc requirements.
+See the [type annotation requirements page](wiki/Type-Annotation-Requirements) for a full listing of the compile-time PHPDoc requirements.
 
 ### Changing the compilation error level
 
