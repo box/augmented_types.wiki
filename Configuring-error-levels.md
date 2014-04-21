@@ -1,4 +1,4 @@
-Augmented Types enforces PHPDoc in 2 phases: the compilation phase and the execution phase. These phases happen at the same time of normal PHP compilation and execution: when a PHP file is pulled in during the course of execution, that file is compiled by PHP and its PHPDoc is compiled by Augmented Types, and when a function is executed, that functions compiled PHPDoc is enforced by Augmented Types.
+Augmented Types enforces PHPDoc in 2 phases: the compilation phase and the execution phase. These phases happen at the same time of normal PHP compilation and execution. When a PHP file is pulled in during the course of execution, that file is compiled by PHP and its PHPDoc is compiled by Augmented Types, and when a function is executed, that function's compiled PHPDoc is enforced by Augmented Types.
 
 ## The compilation phase
 
