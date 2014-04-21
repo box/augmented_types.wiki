@@ -2,16 +2,9 @@
 
 Box uses Augmented Types in our development and continuous integration environments. Notably, Augmented Types is absent in our production environment. We view the extension primarily as a tool for developers, and thus we gain nothing from having it in our production environment.
 
-### Why does Augmented Types only throw fatal errors on runtime type mismatches?
+### Why does Augmented Types throw fatal errors?
 
-We wanted Augmented Types to be as strict as possible for two reasons: 
-* Developers would be compelled to fix type errors instead of ignoring them.
-* To prevent behavior from being introduced that depended on the presence of Augmented Types. Since runtime type mismatches throw fatals (and not exceptions), we can be guaranteed that any codepath that does _not_ fatal will behave exactly the same in an environment without Augmented Types (i.e. Box's production environment).
-
-This being said, we _do_ support changing the error report level of compilation-time errors via an ini directive `augmented_types.compilation_error_level`. This allows us to quickly lint files for compilation errors. The following alias might come in handy:
-
-    alias atlint='php -l -d augmented_types.enforce_by_default=1 -d augmented_types.compilation_error_level=E_WARNING'
-
+We wanted Augmented Types to be as strict as possible by default, so that developers would be compelled to fix errors instead of ignoring them. However, we do support changing the error level of both PHPDoc parsing errors and runtime type-mismatch errors. See [configuring error levels](Configuring-error-levels) for more information.
 
 ### What platforms is Augmented Types supported on?
 
