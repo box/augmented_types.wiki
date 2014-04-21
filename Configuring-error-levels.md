@@ -59,9 +59,9 @@ The callback must adhere to the following signature:
  *                       for example, if the second argument didn't match the type in PHPDoc, this value would be 2. 
  * @return void
  */
-function error_cb($offending_value, $is_void, $expected_type, $function_name, $file_path, $line_number, $arg_num) {}
-
-// .....
+function error_cb($offending_value, $is_void, $expected_type, $function_name, $file_path, $line_number, $arg_num) {
+    // .....
+}
 
 // register the callback like so:
 augmented_types_register_type_error_callback('error_cb');
