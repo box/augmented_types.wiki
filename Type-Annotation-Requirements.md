@@ -1,5 +1,7 @@
 This page describes how and when type annotations are enforced. Note that Augmented Types enforces rules in two phases. The first, the compilation phase, occurs simply when requiring the PHP file. The second, the runtime phase, is when code in the target file is actually being executed.
 
+NOTE: Augmented types unfortunately only supports enforcement of PHPDoc type annotations on functions, notably _not_ class properties. Due to the internals of the Zend Engine, its very hard to intercept anything other than function calls at runtime to enforce type annotations.
+
 ### PHPDoc Must be Syntactically Valid
 This step is enforced during the compilation phase of a PHP file. If any syntactic errors are detected in any doc comments in a php file, a fatal error is thrown with a message regarding the nature of the error. We have predicted several common error cases and the parser will emit a friendly error, but as any syntactic error will trigger the exception, you may get a more obscure error message.
 
